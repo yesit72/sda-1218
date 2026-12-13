@@ -117,7 +117,7 @@ canvas{position:fixed;left:0;top:0;width:100%;height:var(--vh,100%);pointer-even
 .rolling .credits{visibility:visible}
 .credits .ph{position:absolute;top:0;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.5);border:1px solid rgba(221,187,98,.75);background:#fff;will-change:transform;display:block}
 .credits .tt{position:absolute;left:0;right:0;top:0;text-align:center;z-index:100;padding:0 20px;text-shadow:0 2px 14px #000,0 0 30px #000;will-change:transform}
-.credits .tt .script{font-size:46px}.credits .tt p{font:600 18px/1.9 'Noto Serif KR',serif;margin-top:12px}
+.credits .tt .script{font-size:46px}.credits .tt p.big{font-size:22px;font-weight:700;color:#F1D98A}.credits .tt p{font:600 18px/1.9 'Noto Serif KR',serif;margin-top:12px}
 </style>
 </head>
 <body>
@@ -239,23 +239,23 @@ const Cam=(function(){const cm=document.getElementById('cameo'),rig=document.get
     const on=document.getElementById('stage').classList.contains('on');const R=on?card.getBoundingClientRect():null;const mg=maxG();
     const ledgeCap=R?Math.max(8,20*R.width/440):0;
     const wind=Math.sin(t/5200)*.6;
-    const el0=(t-t0)/1000;if(OPEN){RAMP=Math.min(1,.15+el0/42);RATE=.12+RAMP*.7}const act=OPEN?N*RAMP:N;let k=-1;
+    const el0=(t-t0)/1000;if(OPEN){RAMP=Math.min(1,.15+el0/6);RATE=.12+RAMP*.7}const act=window.CRD?N*.2:window.DONE?N*.3:OPEN?N*RAMP:N;let k=-1;
     for(const p of P){k++;if(p.park){if(k<act){Object.assign(p,flake(true));p.park=false}else continue}
       p.y+=p.v*SPEED;p.x+=Math.sin(t/900*p.w+p.s)*(.3+p.z*.5)+wind*p.z;
       if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;
       const i=Math.max(0,Math.min(G.length-1,Math.round(p.x/COL)));
-      if(p.y>=H-G[i]){if(OPEN&&p.z>.2&&!Cam.busy&&!window.CRD)add(G,i,p.r*1.2*RATE,mg);Object.assign(p,flake(true));if(k>=act)p.park=true;continue}
+      if(p.y>=H-G[i]){if(OPEN&&p.z>.2&&!Cam.busy&&!window.CRD&&!window.DONE)add(G,i,p.r*1.2*RATE,mg);Object.assign(p,flake(true));if(k>=act)p.park=true;continue}
       x.globalAlpha=OPEN?.6+p.z*.4:.35+p.z*.5;x.fillStyle=p.z<.22?'#F1D98A':'#FFFFFF';
       x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}
     x.globalAlpha=1;
     for(let i=1;i<G.length-1;i++){G[i]=G[i]*.9+(G[i-1]+G[i+1])*.05;L[i]=L[i]*.86+(L[i-1]+L[i+1])*.07}
-    const el=(t-t0)/1000;for(let i=0;i<G.length;i++)G[i]=Math.min(mg*(.78+.22*Math.min(1.3,M[i])),G[i]+(OPEN&&!Cam.busy&&!window.CRD?.03*RATE*M[i]*Math.min(1,el/10):0));
+    const el=(t-t0)/1000;for(let i=0;i<G.length;i++)G[i]=Math.min(mg*(.78+.22*Math.min(1.3,M[i])),G[i]+(OPEN&&!Cam.busy&&!window.CRD&&!window.DONE?.03*RATE*M[i]*Math.min(1,el/10):0));
     // three snowmen ride the drift; when it is deep enough they ski off to the left
     {const cm=document.getElementById('cameo');if(cm&&cm.classList.contains('up')){const ox=Cam.off(t);cm.style.right=ox+'px';const cr=cm.getBoundingClientRect();let sm=0,n=0;
       const a0=Math.max(0,Math.round(cr.left/COL)),a1=Math.min(G.length-1,Math.round(cr.right/COL));for(let i=a0;i<=a1;i++){sm+=G[i];n++}const avg=n?sm/n:0;
       if(Cam.busy){cm.style.bottom=Math.max(-4,avg-8)+'px';const gl=a1>=a0?G[a0]:0,gr=a1>=a0?G[a1]:0;Cam.tilt(Math.max(-12,Math.min(12,Math.atan2(gl-gr,cr.width)*57.3)));if(cr.right<-10){Snow.full();Credits.play()}}
       else{let lim=999;if(OPEN){const sr=sign.getBoundingClientRect();lim=H-sr.bottom-10-cr.height}cm.style.bottom=Math.max(-4,Math.min(lim,avg-8))+'px';
-        if(OPEN&&!window.CRD&&(t-t0)>15000&&avg>=mg*.68)Cam.ski()}}}
+        if(OPEN&&!window.CRD&&!window.DONE&&(t-t0)>9000&&avg>=mg*.55)Cam.ski()}}}
     for(const id of ['tree']){const cm=document.getElementById(id);if(!cm||!cm.classList.contains('up'))continue;const cr=cm.getBoundingClientRect();let sm=0,n=0;for(let i=Math.max(0,Math.round(cr.left/COL));i<=Math.min(G.length-1,Math.round(cr.right/COL));i++){sm+=G[i];n++}
       let lim=999;if(OPEN){const sr=sign.getBoundingClientRect();lim=H-sr.bottom-10-cr.height}cm.style.bottom=Math.max(-4,Math.min(lim,(n?sm/n:0)-12))+'px'}
     // ground drift
@@ -345,27 +345,28 @@ const Credits=(function(){
       const r0=rnd(-9,9),r1=r0+rnd(-8,8),dx=rnd(-40,40);
       anims.push(im.animate([{transform:'translate(0px,'+(H+40)+'px) rotate('+r0+'deg)'},{transform:'translate('+dx+'px,'+((H-ht)/2)+'px) rotate('+((r0+r1)/2+rnd(-4,4))+'deg)'},{transform:'translate(0px,'+(-ht-40)+'px) rotate('+r1+'deg)'}],{duration:dur,delay:delay,fill:'both'}));
       end=Math.max(end,delay+dur)});
-    const t=title('<div class="script gold">Thank You</div><p>함께해 주셔서 감사합니다<br>서울도슨트협회 · 2027</p>');
-    const tStart=end-4500,tDur=11000;
-    anims.push(t.animate([{transform:'translateY('+H+'px)'},{transform:'translateY(-260px)'}],{duration:tDur,delay:tStart,fill:'both'}));
+    const t=title('<div class="script gold">Thank You</div><p class="big">함께해 주셔서 감사합니다</p><p>작품 앞에서 나눈 이야기와<br>함께 걸었던 미술관의 시간들,<br>그 모든 순간이<br>우리의 수작(秀作)이었습니다.</p><p>새해에도 좋은 작품 앞에서<br>반갑게 만나요.</p><p>서울도슨트협회 · 2027</p>');
+    const tStart=end-4500,tDur=15000,th=t.offsetHeight,mid='translateY('+Math.max(60,(H-th)/2)+'px)';
+    anims.push(t.animate([{transform:'translateY('+H+'px)',offset:0},{transform:mid,offset:.27},{transform:mid,offset:.76},{transform:'translateY('+(-th-60)+'px)',offset:1}],{duration:tDur,delay:tStart,fill:'both'}));
     /* the hall banner comes last and stays in the middle */
     const bw=Math.min(W*.96,900),bh=bw/2,bn=document.createElement('img');bn.className='ph';bn.src=BANNER;bn.alt='서울도슨트협회 2026 종강식 & 연말 파티';
     bn.style.cssText='left:'+((W-bw)/2)+'px;width:'+bw+'px;height:'+bh+'px;z-index:101';box.appendChild(bn);
-    const bStart=tStart+tDur*.7,bDur=5500;
+    const bStart=tStart+tDur*.86,bDur=5500;
     anims.push(bn.animate([{transform:'translateY('+(H+40)+'px)'},{transform:'translateY('+((H-bh)/2)+'px)'}],{duration:bDur,delay:bStart,easing:'ease-out',fill:'both'}));
     timer=setTimeout(stop,bStart+bDur+8000)}
   function stop(){if(!window.CRD)return;clearTimeout(timer);document.body.classList.remove('rolling');
-    anims.forEach(a=>a.pause());window.CRD=false;box.innerHTML='';window.Snow&&Snow.full()}
+    anims.forEach(a=>a.pause());window.CRD=false;window.DONE=true;box.innerHTML='';window.Snow&&Snow.full()}
   return {play,stop,load};
 })();
 
 /* ---------- open ---------- */
 const intro=document.getElementById('intro'),stage=document.getElementById('stage'),mute=document.getElementById('mute');
-function open(){if(intro.classList.contains('gone'))return;intro.classList.add('gone');window.Snow&&Snow.reset();Music.start();Credits.load();
+let AUTO=[];
+function open(){if(intro.classList.contains('gone'))return;intro.classList.add('gone');window.Snow&&Snow.reset();Music.start();Credits.load();AUTO=[2,3,4,5].map((v,i)=>setTimeout(()=>window.Snow&&Snow.set(v),(i+1)*1000));
   setTimeout(()=>stage.classList.add('on'),500);mute.classList.add('show');document.getElementById('spdbox').classList.add('show');setTimeout(()=>document.getElementById('cameo').classList.add('up'),5200);setTimeout(()=>document.getElementById('tree').classList.add('up'),3600)}
 intro.addEventListener('click',open);
 const cameo=document.getElementById('cameo');cameo.addEventListener('click',()=>{window.Snow&&Snow.faster();cameo.classList.remove('hop');void cameo.offsetWidth;cameo.classList.add('hop')});
-document.getElementById('spd').addEventListener('input',e=>window.Snow&&Snow.set(+e.target.value));
+document.getElementById('spd').addEventListener('input',e=>{AUTO.forEach(clearTimeout);window.Snow&&Snow.set(+e.target.value)});
 mute.addEventListener('click',()=>{const on=Music.toggle();document.getElementById('icOn').style.display=on?'':'none';document.getElementById('icOff').style.display=on?'none':''});
 if(new URLSearchParams(location.search).has('open')){intro.classList.add('gone');window.Snow&&Snow.reset();document.getElementById('spdbox').classList.add('show');stage.classList.add('on');document.getElementById('cameo').classList.add('up');document.getElementById('tree').classList.add('up')}
 if(new URLSearchParams(location.search).has('credits')){open();setTimeout(Credits.play,1500)}
