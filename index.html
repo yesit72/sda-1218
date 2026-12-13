@@ -130,9 +130,11 @@ canvas{position:fixed;left:0;top:0;width:100%;height:var(--vh,100%);pointer-even
 #album nav{position:sticky;top:0;z-index:2;display:flex;justify-content:center;gap:8px;padding:10px;background:rgba(4,22,13,.97)}
 #album nav button,.abk,#lb button,#lb a{padding:9px 15px;border-radius:20px;border:1px solid rgba(221,187,98,.6);background:rgba(4,25,15,.8);color:#F1D98A;font:500 13px/1 'Noto Serif KR',serif;cursor:pointer;text-decoration:none}
 #album section{max-width:1100px;margin:0 auto;padding:10px 12px 8px;scroll-margin-top:56px}#album h3{font-size:19px;margin:12px 2px}#album h3 small{font-size:12px;color:#b9c4bb;margin-left:8px}
-.grid{columns:2;column-gap:10px}@media(min-width:760px){.grid{columns:4}}
-.grid figure{break-inside:avoid;margin:0 0 12px;cursor:pointer}.grid img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid rgba(221,187,98,.55);background:#fff}
-.grid figcaption{font-size:12px;color:#e9e2cc;margin-top:5px;line-height:1.4}
+.grid{display:grid;grid-template-columns:1fr;gap:18px;align-items:start;max-width:520px;margin:0 auto}@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr);max-width:none}}
+.grid figure{margin:0;cursor:pointer}.grid img{display:block;width:100%;height:auto;border-radius:12px;background:#fff}
+#aback2{position:fixed;left:10px;top:12px;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid rgba(221,187,98,.6);background:rgba(4,25,15,.85);color:#F1D98A;font:400 22px/1 serif;cursor:pointer;padding:0 0 3px}
+#album nav{padding:12px 56px;flex-wrap:wrap}#album nav button{padding:9px 11px}#album nav button.cur{background:linear-gradient(#F6DE9A,#D8AE55);color:#0B2418;font-weight:700}
+#album section{scroll-margin-top:64px}
 #album footer{text-align:center;padding:20px 16px 60px}
 #lb{position:fixed;inset:0;z-index:40;background:#000;display:none;flex-direction:column;align-items:center;font-family:'Noto Serif KR',serif;color:#e9e2cc;touch-action:pan-y pinch-zoom}
 #lb.on{display:flex}#lb .top{width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px}#lb .pic{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
@@ -197,6 +199,7 @@ canvas{position:fixed;left:0;top:0;width:100%;height:var(--vh,100%);pointer-even
 </div>
 
 <div id="album">
+  <button id="aback2" aria-label="뒤로">‹</button>
   <header><div class="script gold">2026</div><p>서울도슨트협회 사진 앨범</p></header>
   <nav id="anav"></nav><div id="asec"></div>
   <footer><button class="abk" id="aback">연하카드로 돌아가기</button></footer>
@@ -440,18 +443,24 @@ if(new URLSearchParams(location.search).has('credits')){open();setTimeout(Credit
   let built=false,cur=0,x0=null,direct=false;
   function build(){if(built)return;built=true;
     [...new Set(L.map(a=>a[1]))].forEach(m=>{const items=L.map((a,i)=>[a,i]).filter(([a])=>a[1]===m),sec=document.createElement('section');
-      sec.innerHTML='<h3>'+m+'월<small>'+items.length+'장</small></h3><div class="grid">'+items.map(([a,i])=>'<figure data-i="'+i+'"><img loading="lazy" src="'+url(a[0]+'_s')+'" width="'+a[3]+'" height="'+a[4]+'" alt="'+a[1]+'월 행사 사진"></figure>').join('')+'</div>';
+      sec.innerHTML='<h3>'+m+'월</h3><div class="grid">'+items.map(([a,i])=>'<figure data-i="'+i+'"><img loading="lazy" src="'+url(a[0]+'_s')+'" width="'+a[3]+'" height="'+a[4]+'" alt="'+a[1]+'월 행사 사진"></figure>').join('')+'</div>';
       $('asec').appendChild(sec);const b=document.createElement('button');b.textContent=m+'월';b.onclick=()=>sec.scrollIntoView({behavior:'smooth'});$('anav').appendChild(b)})}
   function show(i){cur=(i+L.length)%L.length;const a=L[cur];$('lbi').src=url(a[0]);$('lbn').textContent=(cur+1)+' / '+L.length;$('lbs').href=url(a[0]);$('lbs').download='SDA_'+a[0]+'.webp'}
   const hist=(f,...a)=>{try{history[f](...a)}catch(e){}};
-  function openAlbum(){build();body.classList.add('album');window.ALBUM=true;$('album').scrollTop=0}
-  function closeAlbum(){body.classList.remove('album');window.ALBUM=false}
+  function openAlbum(){build();body.classList.add('album');window.ALBUM=true;$('album').scrollTop=0;spy()}
+  function closeAlbum(){body.classList.remove('album');window.ALBUM=false;$('snow').style.opacity='';$('snow').style.clipPath=''}
   const closeLb=()=>$('lb').classList.remove('on');
   let depth=0;
   function push(h){depth++;hist('pushState',{d:depth},'',h)}
   function back(){if(depth>0){history.back()}else if($('lb').classList.contains('on'))closeLb();else if(direct){location.href=location.pathname}else closeAlbum()}
   addEventListener('popstate',()=>{depth=Math.max(0,depth-1);if($('lb').classList.contains('on'))closeLb();else if(body.classList.contains('album')){if(direct)location.reload();else closeAlbum()}else if(location.hash==='#album')openAlbum()});
-  $('toAlbum').onclick=()=>{openAlbum();push('#album')};$('aback').onclick=back;$('lbx').onclick=back;
+  $('toAlbum').onclick=()=>{openAlbum();push('#album')};$('aback').onclick=back;$('aback2').onclick=back;
+  function spy(){const al=$('album'),secs=[...$('asec').children],btns=[...$('anav').children];if(!secs.length)return;
+    let k=0;secs.forEach((c,i)=>{if(c.getBoundingClientRect().top<=140)k=i});if(al.scrollTop+al.clientHeight>=al.scrollHeight-4)k=secs.length-1;
+    btns.forEach((b,i)=>b.classList.toggle('cur',i===k));
+    const sn=$('snow'),top=Math.max(0,$('asec').getBoundingClientRect().top);sn.style.opacity='.35';sn.style.clipPath='inset(0 0 '+Math.max(0,sn.clientHeight-top)+'px 0)'}
+  addEventListener('resize',()=>{if(body.classList.contains('album'))spy()});
+  $('album').addEventListener('scroll',spy,{passive:true});$('lbx').onclick=back;
   $('asec').onclick=e=>{const f=e.target.closest('figure');if(f){show(+f.dataset.i);$('lb').classList.add('on');push('#album')}};
   $('lbp').onclick=()=>show(cur-1);$('lbq').onclick=()=>show(cur+1);
   $('lb').addEventListener('touchstart',e=>{x0=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
