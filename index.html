@@ -344,27 +344,19 @@ const Credits=(function(){
     const h=title('<div class="script gold">Our Season</div><p>2026, 서울도슨트협회와<br>함께한 순간들</p>');
     anims.push(h.animate([{transform:'translateY('+H+'px)'},{transform:'translateY(-220px)'}],{duration:9000,fill:'both'}));
     let x=Math.random();
-    LIST.forEach(([f,r],i)=>{
+    LIST.concat([['banner',2]]).forEach(([f,r],i)=>{const hall=f==='banner';
       const depth=Math.random();
       let w=base*(W<700?.34+depth*.28:.24+depth*.2);if(r>1.4)w*=1.45;else if(r<.45)w*=.6;
-      w=Math.min(w,H*.55*r);const ht=w/r;
-      x=(x+.618034)%1;const left=-w*.08+x*(W-w*.84);
-      const im=document.createElement('img');im.className='ph';im.src=src(f);im.alt='';
-      im.style.cssText='left:'+left+'px;width:'+w+'px;height:'+ht+'px;z-index:'+Math.round(depth*90);
+      w=hall?Math.min(W*.92,900):Math.min(w,H*.55*r);const ht=w/r;
+      x=(x+.618034)%1;const left=hall?(W-w)/2:-w*.08+x*(W-w*.84);
+      const im=document.createElement('img');im.className='ph';im.src=hall?BANNER:src(f);im.alt='';
+      im.style.cssText='left:'+left+'px;width:'+w+'px;height:'+ht+'px;z-index:'+(hall?95:Math.round(depth*90));
       box.appendChild(im);
       const dur=(H+ht)/(H+300)*(15500-depth*5500),delay=2600+i*GAP+rnd(-300,300);
-      const r0=rnd(-9,9),r1=r0+rnd(-8,8),dx=rnd(-40,40);
+      const r0=hall?-2:rnd(-9,9),r1=hall?2:r0+rnd(-8,8),dx=hall?0:rnd(-40,40);
       anims.push(im.animate([{transform:'translate(0px,'+(H+40)+'px) rotate('+r0+'deg)'},{transform:'translate('+dx+'px,'+((H-ht)/2)+'px) rotate('+((r0+r1)/2+rnd(-4,4))+'deg)'},{transform:'translate(0px,'+(-ht-40)+'px) rotate('+r1+'deg)'}],{duration:dur,delay:delay,fill:'both'}));
       end=Math.max(end,delay+dur)});
-    const t=title('<div class="script gold">Our Memories</div><p>덕수궁에서 광주까지,<br>목요일의 배움과 토요일의 산책,<br>새로 태어난 11명의 리더 도슨트.</p><p class="big">함께여서 가능했던<br>시간이었습니다.</p>');
-    const tStart=end-4500,tDur=15000,th=t.offsetHeight,mid='translateY('+Math.max(60,(H-th)/2)+'px)';
-    anims.push(t.animate([{transform:'translateY('+H+'px)',offset:0},{transform:mid,offset:.27},{transform:mid,offset:.76},{transform:'translateY('+(-th-60)+'px)',offset:1}],{duration:tDur,delay:tStart,fill:'both'}));
-    /* the hall banner comes last and stays in the middle */
-    const bw=Math.min(W*.96,900),bh=bw/2,bn=document.createElement('img');bn.className='ph';bn.src=BANNER;bn.alt='서울도슨트협회 2026 종강식 & 연말 파티';
-    bn.style.cssText='left:'+((W-bw)/2)+'px;width:'+bw+'px;height:'+bh+'px;z-index:101';box.appendChild(bn);
-    const bStart=tStart+tDur*.86,bDur=5500;
-    anims.push(bn.animate([{transform:'translateY('+(H+40)+'px)'},{transform:'translateY('+((H-bh)/2)+'px)'}],{duration:bDur,delay:bStart,easing:'ease-out',fill:'both'}));
-    timer=setTimeout(stop,bStart+bDur+8000)}
+    timer=setTimeout(stop,end-400)}
   function stop(){if(!window.CRD)return;clearTimeout(timer);document.body.classList.remove('rolling');
     anims.forEach(a=>a.pause());window.CRD=false;window.DONE=true;document.body.classList.add('ended');box.innerHTML='';window.Snow&&Snow.full()}
   document.getElementById('replay').addEventListener('click',()=>location.reload());
