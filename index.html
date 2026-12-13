@@ -111,7 +111,11 @@ canvas{position:fixed;left:0;top:0;width:100%;height:var(--vh,100%);pointer-even
 @media (max-height:720px){.cameo{width:128px}.tree{width:62px}}
 @media (min-width:700px){.cameo{width:190px;right:0}.tree{width:96px}}
 
-.stage{transition:opacity 1.6s ease}.rolling .stage{opacity:0}
+.stage{transition:opacity 1.6s ease}.rolling .stage,.ended .stage{opacity:0}
+.finale{position:fixed;inset:0;z-index:22;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:0 20px 130px;text-align:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 2s ease,visibility 2s}
+.ended .finale{opacity:1;visibility:visible}
+.finale .script{font-size:50px}.finale .yr{margin-top:0}.finale p{font:600 18px/1.9 'Noto Serif KR',serif}
+.replay{margin-top:14px;pointer-events:auto;position:relative;z-index:30;padding:11px 20px;border-radius:22px;border:1px solid rgba(221,187,98,.6);background:rgba(4,25,15,.7);color:#F1D98A;font:500 13px/1 'Noto Serif KR',serif;cursor:pointer}
 .rolling .cameo{opacity:0;pointer-events:none}.cameo{transition:transform 1.8s cubic-bezier(.2,.9,.25,1.15),bottom .4s linear,opacity .8s}
 .credits{position:fixed;inset:0;z-index:22;overflow:hidden;pointer-events:none;visibility:hidden}
 .rolling .credits{visibility:visible}
@@ -167,6 +171,13 @@ canvas{position:fixed;left:0;top:0;width:100%;height:var(--vh,100%);pointer-even
 </div>
 
 <div class="credits" id="credits" aria-hidden="true"></div>
+<div class="finale">
+  <div class="script gold">Happy New Year</div>
+  <div class="yr gold">2027</div>
+  <p>새해에도 작품 앞에서 만나요.</p>
+  <p class="gold">서울도슨트협회</p>
+  <button class="replay" id="replay">처음부터 다시 보기</button>
+</div>
 
 <div class="tree" id="tree" aria-hidden="true"><img src="img/tree.webp" alt="" style="width:100%;display:block"></div>
 <div class="cameo" id="cameo" aria-hidden="true"><span class="zini">by zini</span><svg viewBox="-150 -128 200 140" width="100%"><defs><linearGradient id="bnr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8102E"/><stop offset="1" stop-color="#7A0A1C"/></linearGradient></defs><g id="rig"><g transform="translate(-80 0)"><g class="bob3"><g class="skis"><path d="M24 1H-22Q-30 1-33-6" stroke="#B3122E" stroke-width="3.2" stroke-linecap="round" fill="none"/><rect x="-6" y="-2.5" width="12" height="3" rx="1" fill="#E7C46A"/></g><image href="img/armL.webp" x="-33" y="-32.6" width="21" height="6" transform="rotate(20 -12 -30)"/><image href="img/armR.webp" x="11" y="-32.7" width="21" height="6.1" transform="rotate(-20 12 -30)"/><image href="img/snowman.webp" x="-20" y="-70" width="40" height="68.9"/></g></g><g transform="translate(-30 0)"><g class="bob2"><g class="skis"><path d="M24 1H-22Q-30 1-33-6" stroke="#B3122E" stroke-width="3.2" stroke-linecap="round" fill="none"/><rect x="-6" y="-2.5" width="12" height="3" rx="1" fill="#E7C46A"/></g><image href="img/armL.webp" x="-33" y="-32.6" width="21" height="6" transform="rotate(20 -12 -30)"/><image href="img/armR.webp" x="11" y="-32.7" width="21" height="6.1" transform="rotate(-20 12 -30)"/><image href="img/snowman.webp" x="-20" y="-70" width="40" height="68.9"/></g></g><g transform="translate(20 0)"><g class="bob"><g class="skis"><path d="M24 1H-22Q-30 1-33-6" stroke="#B3122E" stroke-width="3.2" stroke-linecap="round" fill="none"/><rect x="-6" y="-2.5" width="12" height="3" rx="1" fill="#E7C46A"/></g><image href="img/armL.webp" x="-33" y="-32.6" width="21" height="6" transform="rotate(20 -12 -30)"/><image href="img/armR.webp" x="11" y="-32.7" width="21" height="6.1" transform="rotate(-20 12 -30)"/><image href="img/snowman.webp" x="-20" y="-70" width="40" height="68.9"/><g id="flag"><image href="img/sign.webp" x="-49.4" y="-101.8" width="43.5" height="61.2"/><text x="-27.7" y="-83.6" text-anchor="middle" font-family="Noto Serif KR,serif" font-weight="700" font-size="12" fill="#4A3208">홍보팀</text></g></g></g><g id="banner"><path d="M-97-44V-122M38-44V-122" stroke="#8A5A2B" stroke-width="2.4" stroke-linecap="round"/><path d="M-97-121H38V-97Q-29.5-92-97-97Z" fill="url(#bnr)" stroke="#E7C46A" stroke-width="1.3"/><text x="-29.5" y="-104.2" text-anchor="middle" font-family="Noto Serif KR,serif" font-weight="700" font-size="12.5" fill="#FFE7A3">새해 복 많이 받으세요</text></g></g></svg></div>
@@ -327,7 +338,7 @@ const Credits=(function(){
   function rnd(a,b){return a+Math.random()*(b-a)}
   function title(html){const d=document.createElement('div');d.className='tt';d.innerHTML=html;box.appendChild(d);return d}
   function play(){
-    if(window.CRD)return;window.CRD=true;load();box.innerHTML='';anims=[];
+    if(window.CRD)return;window.CRD=true;AUTO.forEach(clearTimeout);load();box.innerHTML='';anims=[];
     document.body.classList.add('rolling');
     const W=innerWidth,H=Fit.vh(),base=Math.min(W,760),GAP=850;let end=0;
     const h=title('<div class="script gold">Our Season</div><p>2026, 서울도슨트협회와<br>함께한 순간들</p>');
@@ -345,7 +356,7 @@ const Credits=(function(){
       const r0=rnd(-9,9),r1=r0+rnd(-8,8),dx=rnd(-40,40);
       anims.push(im.animate([{transform:'translate(0px,'+(H+40)+'px) rotate('+r0+'deg)'},{transform:'translate('+dx+'px,'+((H-ht)/2)+'px) rotate('+((r0+r1)/2+rnd(-4,4))+'deg)'},{transform:'translate(0px,'+(-ht-40)+'px) rotate('+r1+'deg)'}],{duration:dur,delay:delay,fill:'both'}));
       end=Math.max(end,delay+dur)});
-    const t=title('<div class="script gold">Thank You</div><p class="big">함께해 주셔서 감사합니다</p><p>작품 앞에서 나눈 이야기와<br>함께 걸었던 미술관의 시간들,<br>그 모든 순간이<br>우리의 수작(秀作)이었습니다.</p><p>새해에도 좋은 작품 앞에서<br>반갑게 만나요.</p><p>서울도슨트협회 · 2027</p>');
+    const t=title('<div class="script gold">Our Memories</div><p>덕수궁에서 광주까지,<br>목요일의 배움과 토요일의 산책,<br>새로 태어난 11명의 리더 도슨트.</p><p class="big">함께여서 가능했던<br>시간이었습니다.</p>');
     const tStart=end-4500,tDur=15000,th=t.offsetHeight,mid='translateY('+Math.max(60,(H-th)/2)+'px)';
     anims.push(t.animate([{transform:'translateY('+H+'px)',offset:0},{transform:mid,offset:.27},{transform:mid,offset:.76},{transform:'translateY('+(-th-60)+'px)',offset:1}],{duration:tDur,delay:tStart,fill:'both'}));
     /* the hall banner comes last and stays in the middle */
@@ -355,7 +366,8 @@ const Credits=(function(){
     anims.push(bn.animate([{transform:'translateY('+(H+40)+'px)'},{transform:'translateY('+((H-bh)/2)+'px)'}],{duration:bDur,delay:bStart,easing:'ease-out',fill:'both'}));
     timer=setTimeout(stop,bStart+bDur+8000)}
   function stop(){if(!window.CRD)return;clearTimeout(timer);document.body.classList.remove('rolling');
-    anims.forEach(a=>a.pause());window.CRD=false;window.DONE=true;box.innerHTML='';window.Snow&&Snow.full()}
+    anims.forEach(a=>a.pause());window.CRD=false;window.DONE=true;document.body.classList.add('ended');box.innerHTML='';window.Snow&&Snow.full()}
+  document.getElementById('replay').addEventListener('click',()=>location.reload());
   return {play,stop,load};
 })();
 
