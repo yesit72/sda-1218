@@ -104,6 +104,14 @@ canvas{position:fixed;left:0;top:0;width:100%;height:var(--vh,100%);pointer-even
 .lt{animation:glim 2.4s ease-in-out infinite}.lt2{animation-delay:-1.2s}@keyframes glim{0%,100%{opacity:.85}50%{opacity:1}}
 @media (max-height:720px){.cameo{width:128px}.tree{width:62px}}
 @media (min-width:700px){.cameo{width:190px;right:0}.tree{width:96px}}
+
+.stage{transition:opacity 1.6s ease}.rolling .stage{opacity:0}
+.rolling .cameo{opacity:0;pointer-events:none}.cameo{transition:transform 1.8s cubic-bezier(.2,.9,.25,1.15),bottom .4s linear,opacity .8s}
+.credits{position:fixed;inset:0;z-index:22;overflow:hidden;pointer-events:none;visibility:hidden}
+.rolling .credits{visibility:visible}
+.credits .ph{position:absolute;top:0;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.5);border:1px solid rgba(221,187,98,.75);background:#fff;will-change:transform;display:block}
+.credits .tt{position:absolute;left:0;right:0;top:0;text-align:center;z-index:100;padding:0 20px;text-shadow:0 2px 14px #000,0 0 30px #000;will-change:transform}
+.credits .tt .script{font-size:46px}.credits .tt p{font:600 18px/1.9 'Noto Serif KR',serif;margin-top:12px}
 </style>
 </head>
 <body>
@@ -151,6 +159,8 @@ canvas{position:fixed;left:0;top:0;width:100%;height:var(--vh,100%);pointer-even
     <div class="sign gold rise d6">서울도슨트협회 드림</div>
   </div>
 </div>
+
+<div class="credits" id="credits" aria-hidden="true"></div>
 
 <div class="tree" id="tree" aria-hidden="true"><img src="img/tree.webp" alt="" style="width:100%;display:block"></div>
 <div class="cameo" id="cameo" aria-hidden="true"><span class="zini">by zini</span><svg viewBox="-150 -128 200 140" width="100%"><defs><linearGradient id="bnr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8102E"/><stop offset="1" stop-color="#7A0A1C"/></linearGradient></defs><g id="rig"><g transform="translate(-80 0)"><g class="bob3"><g class="skis"><path d="M24 1H-22Q-30 1-33-6" stroke="#B3122E" stroke-width="3.2" stroke-linecap="round" fill="none"/><rect x="-6" y="-2.5" width="12" height="3" rx="1" fill="#E7C46A"/></g><image href="img/armL.webp" x="-33" y="-32.6" width="21" height="6" transform="rotate(20 -12 -30)"/><image href="img/armR.webp" x="11" y="-32.7" width="21" height="6.1" transform="rotate(-20 12 -30)"/><image href="img/snowman.webp" x="-20" y="-70" width="40" height="68.9"/></g></g><g transform="translate(-30 0)"><g class="bob2"><g class="skis"><path d="M24 1H-22Q-30 1-33-6" stroke="#B3122E" stroke-width="3.2" stroke-linecap="round" fill="none"/><rect x="-6" y="-2.5" width="12" height="3" rx="1" fill="#E7C46A"/></g><image href="img/armL.webp" x="-33" y="-32.6" width="21" height="6" transform="rotate(20 -12 -30)"/><image href="img/armR.webp" x="11" y="-32.7" width="21" height="6.1" transform="rotate(-20 12 -30)"/><image href="img/snowman.webp" x="-20" y="-70" width="40" height="68.9"/></g></g><g transform="translate(20 0)"><g class="bob"><g class="skis"><path d="M24 1H-22Q-30 1-33-6" stroke="#B3122E" stroke-width="3.2" stroke-linecap="round" fill="none"/><rect x="-6" y="-2.5" width="12" height="3" rx="1" fill="#E7C46A"/></g><image href="img/armL.webp" x="-33" y="-32.6" width="21" height="6" transform="rotate(20 -12 -30)"/><image href="img/armR.webp" x="11" y="-32.7" width="21" height="6.1" transform="rotate(-20 12 -30)"/><image href="img/snowman.webp" x="-20" y="-70" width="40" height="68.9"/><g id="flag"><image href="img/sign.webp" x="-49.4" y="-101.8" width="43.5" height="61.2"/><text x="-27.7" y="-83.6" text-anchor="middle" font-family="Noto Serif KR,serif" font-weight="700" font-size="12" fill="#4A3208">홍보팀</text></g></g></g><g id="banner"><path d="M-97-44V-122M38-44V-122" stroke="#8A5A2B" stroke-width="2.4" stroke-linecap="round"/><path d="M-97-121H38V-97Q-29.5-92-97-97Z" fill="url(#bnr)" stroke="#E7C46A" stroke-width="1.3"/><text x="-29.5" y="-104.2" text-anchor="middle" font-family="Noto Serif KR,serif" font-weight="700" font-size="12.5" fill="#FFE7A3">새해 복 많이 받으세요</text></g></g></svg></div>
@@ -228,18 +238,18 @@ const Cam=(function(){const cm=document.getElementById('cameo'),rig=document.get
       p.y+=p.v*SPEED;p.x+=Math.sin(t/900*p.w+p.s)*(.3+p.z*.5)+wind*p.z;
       if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;
       const i=Math.max(0,Math.min(G.length-1,Math.round(p.x/COL)));
-      if(p.y>=H-G[i]){if(OPEN&&p.z>.2&&!Cam.busy)add(G,i,p.r*1.2*RATE,mg);Object.assign(p,flake(true));if(k>=act)p.park=true;continue}
+      if(p.y>=H-G[i]){if(OPEN&&p.z>.2&&!Cam.busy&&!window.CRD)add(G,i,p.r*1.2*RATE,mg);Object.assign(p,flake(true));if(k>=act)p.park=true;continue}
       x.globalAlpha=OPEN?.6+p.z*.4:.35+p.z*.5;x.fillStyle=p.z<.22?'#F1D98A':'#FFFFFF';
       x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}
     x.globalAlpha=1;
     for(let i=1;i<G.length-1;i++){G[i]=G[i]*.9+(G[i-1]+G[i+1])*.05;L[i]=L[i]*.86+(L[i-1]+L[i+1])*.07}
-    const el=(t-t0)/1000;for(let i=0;i<G.length;i++)G[i]=Math.min(mg*(.78+.22*Math.min(1.3,M[i])),G[i]+(OPEN&&!Cam.busy?.03*RATE*M[i]*Math.min(1,el/10):0));
+    const el=(t-t0)/1000;for(let i=0;i<G.length;i++)G[i]=Math.min(mg*(.78+.22*Math.min(1.3,M[i])),G[i]+(OPEN&&!Cam.busy&&!window.CRD?.03*RATE*M[i]*Math.min(1,el/10):0));
     // three snowmen ride the drift; when it is deep enough they ski off to the left
     {const cm=document.getElementById('cameo');if(cm&&cm.classList.contains('up')){const ox=Cam.off(t);cm.style.right=ox+'px';const cr=cm.getBoundingClientRect();let sm=0,n=0;
       const a0=Math.max(0,Math.round(cr.left/COL)),a1=Math.min(G.length-1,Math.round(cr.right/COL));for(let i=a0;i<=a1;i++){sm+=G[i];n++}const avg=n?sm/n:0;
-      if(Cam.busy){cm.style.bottom=Math.max(-4,avg-8)+'px';const gl=a1>=a0?G[a0]:0,gr=a1>=a0?G[a1]:0;Cam.tilt(Math.max(-12,Math.min(12,Math.atan2(gl-gr,cr.width)*57.3)));if(cr.right<-10)Snow.full()}
+      if(Cam.busy){cm.style.bottom=Math.max(-4,avg-8)+'px';const gl=a1>=a0?G[a0]:0,gr=a1>=a0?G[a1]:0;Cam.tilt(Math.max(-12,Math.min(12,Math.atan2(gl-gr,cr.width)*57.3)));if(cr.right<-10){Snow.full();Credits.play()}}
       else{let lim=999;if(OPEN){const sr=sign.getBoundingClientRect();lim=H-sr.bottom-10-cr.height}cm.style.bottom=Math.max(-4,Math.min(lim,avg-8))+'px';
-        if(OPEN&&(t-t0)>15000&&avg>=mg*.68)Cam.ski()}}}
+        if(OPEN&&!window.CRD&&(t-t0)>15000&&avg>=mg*.68)Cam.ski()}}}
     for(const id of ['tree']){const cm=document.getElementById(id);if(!cm||!cm.classList.contains('up'))continue;const cr=cm.getBoundingClientRect();let sm=0,n=0;for(let i=Math.max(0,Math.round(cr.left/COL));i<=Math.min(G.length-1,Math.round(cr.right/COL));i++){sm+=G[i];n++}
       let lim=999;if(OPEN){const sr=sign.getBoundingClientRect();lim=H-sr.bottom-10-cr.height}cm.style.bottom=Math.max(-4,Math.min(lim,(n?sm/n:0)-12))+'px'}
     // ground drift
@@ -264,7 +274,7 @@ const Music=(function(){
   const ch=['C','C','C','C','G7','G7','C','C','F','F','C','C','F','F','C','C','G7','G7','C','C','C','G7','C','C'];
   const CH={C:[48,55,60,64],F:[41,53,57,60],G7:[43,55,59,65]};
   const hz=n=>440*Math.pow(2,(n-69)/12);
-  const PASS=144*E8+1.6, LEN=PASS+3.2;
+  const PASS=144*E8, LEN=PASS+6;
   const audio=new Audio();audio.loop=true;audio.preload='auto';audio.setAttribute('playsinline','');
   let want=false,ready=false,on=true;
   function wav(buf){const d=buf.getChannelData(0),n=d.length,b=new ArrayBuffer(44+n*2),v=new DataView(b);
@@ -291,9 +301,9 @@ const Music=(function(){
       o.connect(g);g.connect(dry);g.connect(wet);o.start(t);o.stop(t+3.7)}
     function pass(t0,tr){let t=t0;for(const [n,d] of mel){bell(hz(m[n]+tr),t,.16,2.2);t+=d*E8}
       ch.forEach((c,b)=>{const n=CH[c],i0=t0+b*6*E8;pad(hz(n[0]),i0,.07);[n[1],n[2],n[3],n[2],n[3],n[2]].forEach((nn,k)=>bell(hz(nn+tr),i0+k*E8,.045,2.8))})}
-    pass(.2,0);
+    pass(0,0);
     const buf=await ctx.startRendering();
-    audio.src=URL.createObjectURL(wav(buf));ready=true;if(want&&on)audio.play().catch(()=>{});
+    const raw=buf.getChannelData(0),N=Math.round(SR*PASS),one=raw.slice(0,N);for(let i=N;i<raw.length;i++)one[(i-N)%N]+=raw[i];audio.src=URL.createObjectURL(wav({getChannelData:()=>one}));ready=true;if(want&&on)audio.play().catch(()=>{});
   }
   render().catch(()=>{});
   function start(){want=true;if(ready){audio.play().catch(()=>{})}else{audio.muted=true;audio.play().catch(()=>{});audio.pause();audio.muted=!on}}
@@ -302,15 +312,57 @@ const Music=(function(){
   return {start,toggle,_a:audio};
 })();
 
+/* ---------- ending credits: the season's works float up, overlapping ---------- */
+const Credits=(function(){
+  const box=document.getElementById('credits'),LIST=[["b_0903_00",0.688],["n_0903_01",0.595],["n_0910_02",0.595],["n_0916_03",0.595],["c_0916_05",0.75],["c_0916_04",0.75],["c_0917_06",0.75],["c_0917_08",0.75],["n_0917_07",0.595],["n_0928_09",0.595],["n_09_10",0.595],["a_1006_11",0.595],["c_1008_12",0.75],["c_1013_15",0.75],["n_1013_14",0.595],["c_1013_13",0.75],["c_1015_16",0.75],["c_1015_17",0.75],["c_1021_19",0.75],["c_1022_21",0.75],["n_1023_18",0.595],["n_1025_20",0.595],["c_1029_22",0.75],["c_1029_23",0.75],["c_1105_24",0.75],["c_1112_26",0.75],["c_1112_25",0.75],["i1_invite",1.056],["c_1118_27",0.75],["c_1119_28",0.75],["n_1119_29",0.595],["c_1119_30",0.75],["a_1125_31",0.595],["c_1126_32",0.75],["c_1126_33",0.75],["i2_card",0.544],["c_1203_35",0.75],["n_1209_36",0.595],["c_1209_37",0.75],["c_1209_38",0.75],["p2_walk_green",1.208],["b_1217_34",0.333]];
+  let anims=[],timer=0,warm=null;
+  const src=f=>'img/p/'+f+'.webp',BANNER='img/banner.webp';
+  function load(){if(!warm)warm=LIST.map(a=>src(a[0])).concat(BANNER).map(u=>{const i=new Image();i.src=u;return i})}
+  function rnd(a,b){return a+Math.random()*(b-a)}
+  function title(html){const d=document.createElement('div');d.className='tt';d.innerHTML=html;box.appendChild(d);return d}
+  function play(){
+    if(window.CRD)return;window.CRD=true;load();box.innerHTML='';anims=[];
+    document.body.classList.add('rolling');
+    const W=innerWidth,H=Fit.vh(),base=Math.min(W,760),GAP=850;let end=0;
+    const h=title('<div class="script gold">Our Season</div><p>2026, 서울도슨트협회와<br>함께한 순간들</p>');
+    anims.push(h.animate([{transform:'translateY('+H+'px)'},{transform:'translateY(-220px)'}],{duration:9000,fill:'both'}));
+    let x=Math.random();
+    LIST.forEach(([f,r],i)=>{
+      const depth=Math.random();
+      let w=base*(W<700?.34+depth*.28:.24+depth*.2);if(r>1.4)w*=1.45;else if(r<.45)w*=.6;
+      w=Math.min(w,H*.55*r);const ht=w/r;
+      x=(x+.618034)%1;const left=-w*.08+x*(W-w*.84);
+      const im=document.createElement('img');im.className='ph';im.src=src(f);im.alt='';
+      im.style.cssText='left:'+left+'px;width:'+w+'px;height:'+ht+'px;z-index:'+Math.round(depth*90);
+      box.appendChild(im);
+      const dur=(H+ht)/(H+300)*(15500-depth*5500),delay=2600+i*GAP+rnd(-300,300);
+      const r0=rnd(-9,9),r1=r0+rnd(-8,8),dx=rnd(-40,40);
+      anims.push(im.animate([{transform:'translate(0px,'+(H+40)+'px) rotate('+r0+'deg)'},{transform:'translate('+dx+'px,'+((H-ht)/2)+'px) rotate('+((r0+r1)/2+rnd(-4,4))+'deg)'},{transform:'translate(0px,'+(-ht-40)+'px) rotate('+r1+'deg)'}],{duration:dur,delay:delay,fill:'both'}));
+      end=Math.max(end,delay+dur)});
+    const t=title('<div class="script gold">Thank You</div><p>함께해 주셔서 감사합니다<br>서울도슨트협회 · 2027</p>');
+    const tStart=end-4500,tDur=11000;
+    anims.push(t.animate([{transform:'translateY('+H+'px)'},{transform:'translateY(-260px)'}],{duration:tDur,delay:tStart,fill:'both'}));
+    /* the hall banner comes last and stays in the middle */
+    const bw=Math.min(W*.96,900),bh=bw/2,bn=document.createElement('img');bn.className='ph';bn.src=BANNER;bn.alt='서울도슨트협회 2026 종강식 & 연말 파티';
+    bn.style.cssText='left:'+((W-bw)/2)+'px;width:'+bw+'px;height:'+bh+'px;z-index:101';box.appendChild(bn);
+    const bStart=tStart+tDur*.7,bDur=5500;
+    anims.push(bn.animate([{transform:'translateY('+(H+40)+'px)'},{transform:'translateY('+((H-bh)/2)+'px)'}],{duration:bDur,delay:bStart,easing:'ease-out',fill:'both'}));
+    timer=setTimeout(stop,bStart+bDur+8000)}
+  function stop(){if(!window.CRD)return;clearTimeout(timer);document.body.classList.remove('rolling');
+    anims.forEach(a=>a.pause());window.CRD=false;box.innerHTML='';window.Snow&&Snow.full()}
+  return {play,stop,load};
+})();
+
 /* ---------- open ---------- */
 const intro=document.getElementById('intro'),stage=document.getElementById('stage'),mute=document.getElementById('mute');
-function open(){if(intro.classList.contains('gone'))return;intro.classList.add('gone');window.Snow&&Snow.reset();Music.start();
+function open(){if(intro.classList.contains('gone'))return;intro.classList.add('gone');window.Snow&&Snow.reset();Music.start();Credits.load();
   setTimeout(()=>stage.classList.add('on'),500);mute.classList.add('show');document.getElementById('spdbox').classList.add('show');setTimeout(()=>document.getElementById('cameo').classList.add('up'),5200);setTimeout(()=>document.getElementById('tree').classList.add('up'),3600)}
 intro.addEventListener('click',open);
 const cameo=document.getElementById('cameo');cameo.addEventListener('click',()=>{window.Snow&&Snow.faster();cameo.classList.remove('hop');void cameo.offsetWidth;cameo.classList.add('hop')});
 document.getElementById('spd').addEventListener('input',e=>window.Snow&&Snow.set(+e.target.value));
 mute.addEventListener('click',()=>{const on=Music.toggle();document.getElementById('icOn').style.display=on?'':'none';document.getElementById('icOff').style.display=on?'none':''});
 if(new URLSearchParams(location.search).has('open')){intro.classList.add('gone');window.Snow&&Snow.reset();document.getElementById('spdbox').classList.add('show');stage.classList.add('on');document.getElementById('cameo').classList.add('up');document.getElementById('tree').classList.add('up')}
+if(new URLSearchParams(location.search).has('credits')){open();setTimeout(Credits.play,1500)}
 </script>
 </body>
 </html>
