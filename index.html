@@ -240,7 +240,7 @@ const Cam=(function(){const cm=document.getElementById('cameo'),rig=document.get
     const intro=6*IN;
     if(t<intro){const b=Math.floor(t/IN),u=t/IN-b;
       M.forEach((m,i)=>{if(i>b)return;T[i]=RING[(i-b+6)%6].slice()});lead=b;jump=Math.sin(Math.min(1,u*1.6)*Math.PI)*9}
-    else{const n=Math.floor((t-intro)/BEAT),u=(t-intro)/BEAT-n,c=n<6?n:5;jump=u<.45?Math.sin(u/.45*Math.PI)*8:0;
+    else{const n=Math.floor((t-intro)/BEAT),u=(t-intro)/BEAT-n,c=n%6;jump=u<.45?Math.sin(u/.45*Math.PI)*8:0;
       {const r=c;M.forEach((m,i)=>T[i]=RING[(i-r+6)%6].slice());lead=r}}
     return {T,lead,jump}}
   let t=0,last=performance.now(),order='';
