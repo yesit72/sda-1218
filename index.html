@@ -299,7 +299,7 @@ const Cam=(function(){const cm=document.getElementById('cameo'),rig=document.get
   size();addEventListener('resize',size);window.visualViewport&&visualViewport.addEventListener('resize',size);
   let OPEN=false;
   function flake(top){const z=Math.random();return OPEN?{x:Math.random()*W,y:top?-10-Math.random()*H*.3:Math.random()*H,z,r:1.2+z*z*6.4,v:.6+z*2.1,s:Math.random()*6.3,w:.4+Math.random()*.9}:{x:Math.random()*W,y:top?-10-Math.random()*H*.3:Math.random()*H,z,r:.5+z*1.5,v:.35+z*.9,s:Math.random()*6.3,w:.6+Math.random()*1.2}}
-  const N=Math.round(Math.min(900,Math.max(360,W*H/700)));
+  const N=Math.round(Math.min(900,Math.max(360,W*H/700))),F=.4;
   for(let i=0;i<N;i++)P.push(flake(false));
   for(let i=0;i<12;i++)B.push({x:Math.random()*W,y:Math.random()*H*.7,r:Math.random()*26+14,a:Math.random()*.1+.04,p:Math.random()*6,red:Math.random()<.25});
   function maxG(){if(!OPEN)return Math.min(H*.22,190);const r=sign.getBoundingClientRect(),ch=Math.max(document.getElementById('cameo').getBoundingClientRect().height,document.getElementById('tree').getBoundingClientRect().height);return Math.max(40,Math.min(H*.32,H-r.bottom-16))}
@@ -314,12 +314,12 @@ const Cam=(function(){const cm=document.getElementById('cameo'),rig=document.get
     const on=document.getElementById('stage').classList.contains('on');const R=on?card.getBoundingClientRect():null;const mg=maxG();
     const ledgeCap=R?Math.max(8,20*R.width/440):0;
     const wind=Math.sin(t/5200)*.6;
-    const el0=(t-t0)/1000;if(OPEN){RAMP=Math.min(1,.15+el0/6);RATE=.12+RAMP*.7}const act=window.ALBUM?N*.06:window.CRD?N*.2:window.DONE?N*.3:OPEN?N*RAMP:N;let k=-1;
+    const el0=(t-t0)/1000;if(OPEN){RAMP=Math.min(1,.15+el0/6);RATE=.12+RAMP*.7}const act=window.ALBUM?N*.06:window.CRD?N*.2:window.DONE?N*.3:OPEN?N*RAMP*F:N;let k=-1;
     for(const p of P){k++;if(p.park){if(k<act){Object.assign(p,flake(true));p.park=false}else continue}
       p.y+=p.v*SPEED;p.x+=Math.sin(t/900*p.w+p.s)*(.3+p.z*.5)+wind*p.z;
       if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;
       const i=Math.max(0,Math.min(G.length-1,Math.round(p.x/COL)));
-      if(p.y>=H-G[i]){if(OPEN&&p.z>.2&&!Cam.busy&&!window.CRD&&!window.DONE)add(G,i,p.r*1.2*RATE,mg);Object.assign(p,flake(true));if(k>=act)p.park=true;continue}
+      if(p.y>=H-G[i]){if(OPEN&&p.z>.2&&!Cam.busy&&!window.CRD&&!window.DONE)add(G,i,p.r*1.2*RATE/F,mg);Object.assign(p,flake(true));if(k>=act)p.park=true;continue}
       x.globalAlpha=OPEN?.6+p.z*.4:.35+p.z*.5;x.fillStyle=p.z<.22?'#F1D98A':'#FFFFFF';
       x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}
     x.globalAlpha=1;
