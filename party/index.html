@@ -18,7 +18,7 @@ main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:28px 16p
 .hero .script{font-size:40px}
 .hero h1{font-size:30px;font-weight:700;color:#FAF4E4;margin:4px 0 18px}
 .ban{display:block;width:100%;max-width:760px;margin:0 auto;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.45)}
-.sub{font-size:20px;font-weight:600;margin-top:18px}.date{color:#e9e2cc;letter-spacing:.2em;margin-top:6px;font-size:14px}
+.sub{font-size:20px;font-weight:600;margin-top:34px}.date{color:#e9e2cc;letter-spacing:.2em;margin-top:6px;font-size:14px}
 nav{position:sticky;top:0;z-index:3;display:flex;justify-content:center;gap:8px;padding:12px;margin:26px -16px 0;background:rgba(6,25,15,.92)}
 nav a{padding:9px 16px;border-radius:20px;border:1px solid rgba(221,187,98,.6);color:#F1D98A;text-decoration:none;font-size:14px}
 nav a.cur{background:linear-gradient(#F6DE9A,#D8AE55);color:#0B2418;font-weight:700}
@@ -42,8 +42,13 @@ footer .logo{display:inline-block;background:#fff;border-radius:30px;padding:10p
 #lb.on{display:flex}#lb .top{width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px}
 #lb .pic{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}#lb img{max-width:100%;max-height:100%;object-fit:contain}
 #lb .bar{display:flex;gap:10px;padding:12px 0 22px}
-#gift{position:absolute;right:10px;bottom:10px;width:30px;height:30px;border:0;padding:0;background:none;cursor:pointer;opacity:.82;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5));animation:tw 7s infinite}
-@keyframes tw{0%,88%,100%{transform:scale(1) rotate(0)}91%{transform:scale(1.25) rotate(-8deg)}94%{transform:scale(1.15) rotate(8deg)}}
+#gift{position:absolute;right:12px;bottom:-22px;width:58px;height:58px;border:0;padding:0;background:none;cursor:pointer;filter:drop-shadow(0 4px 10px rgba(0,0,0,.55)) drop-shadow(0 0 10px rgba(246,222,154,.55));animation:shake 2.4s ease-in-out infinite;z-index:2}
+#gift svg{width:58px;height:58px}
+@keyframes shake{0%,55%,100%{transform:rotate(0) scale(1)}60%{transform:rotate(-14deg) scale(1.12)}66%{transform:rotate(12deg) scale(1.12)}72%{transform:rotate(-9deg) scale(1.08)}78%{transform:rotate(6deg) scale(1.04)}84%{transform:rotate(0) scale(1)}}
+#gtip{position:absolute;right:76px;bottom:-8px;padding:7px 12px;border-radius:16px;background:linear-gradient(#F6DE9A,#D8AE55);color:#0B2418;font:700 13px 'Noto Serif KR',serif;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.4);animation:bob 1.2s ease-in-out infinite;pointer-events:none;z-index:2}
+#gtip:after{content:'';position:absolute;right:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-right:0;border-left-color:#D8AE55}
+@keyframes bob{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}
+#gift.opened{animation:none}
 .banwrap{position:relative;max-width:760px;margin:0 auto}
 #fort{position:fixed;inset:0;z-index:50;background:rgba(3,15,9,.82);display:none;align-items:center;justify-content:center;padding:20px}
 #fort.on{display:flex}
@@ -60,7 +65,7 @@ footer .logo{display:inline-block;background:#fff;border-radius:30px;padding:10p
 <div class="hero">
   <div class="script">The Evening Programme</div>
   <h1>송년회 현장 스케치</h1>
-  <div class="banwrap"><img class="ban" src="img/banner.webp" alt="서울도슨트협회 2026 종강식 &amp; 연말 파티 「아카이브: 수작(秀作)들의 밤」 가로 배너"><button id="gift" aria-label="숨은 선물"><svg viewBox="0 0 32 32" width="30" height="30"><rect x="4" y="13" width="24" height="16" rx="2" fill="#D8AE55"/><rect x="2.5" y="9" width="27" height="6" rx="1.5" fill="#F1D98A"/><rect x="14" y="9" width="4" height="20" fill="#B22234"/><path d="M16 9c-3-6-9-5-8-1 1 3 6 1 8 1zm0 0c3-6 9-5 8-1-1 3-6 1-8 1z" fill="#B22234"/></svg></button></div>
+  <div class="banwrap"><img class="ban" src="img/banner.webp" alt="서울도슨트협회 2026 종강식 &amp; 연말 파티 「아카이브: 수작(秀作)들의 밤」 가로 배너"><span id="gtip">눌러서 2027 운세 뽑기</span><button id="gift" aria-label="선물 상자를 눌러 2027 새해 작품 운세 뽑기"><svg viewBox="0 0 32 32"><rect x="4" y="13" width="24" height="16" rx="2" fill="#D8AE55"/><rect x="2.5" y="9" width="27" height="6" rx="1.5" fill="#F1D98A"/><rect x="14" y="9" width="4" height="20" fill="#B22234"/><path d="M16 9c-3-6-9-5-8-1 1 3 6 1 8 1zm0 0c3-6 9-5 8-1-1 3-6 1-8 1z" fill="#B22234"/></svg></button></div>
   <div class="sub">「아카이브: 수작(秀作)들의 밤」</div>
   <div class="date">2026 · 12 · 17</div>
 </div>
