@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<title>송년회 현장 스케치 · 아카이브: 수작(秀作)들의 밤</title>
+<meta property="og:title" content="서울도슨트협회 송년회 현장 스케치">
+<meta property="og:description" content="「아카이브: 수작(秀作)들의 밤」 2026. 12. 17">
+<meta property="og:image" content="https://sda-1218.vercel.app/party/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(120% 80% at 50% 0%,#14402b 0%,#0a2a1b 55%,#06190f 100%) fixed;color:#F1D98A;font-family:'Noto Serif KR',serif;min-height:100vh}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:28px 16px 40px}
+.hero{text-align:center;padding-top:10px}
+.script{font-family:'Pinyon Script',cursive;font-weight:400}
+.hero .script{font-size:40px}
+.hero h1{font-size:30px;font-weight:700;color:#FAF4E4;margin:4px 0 18px}
+.ban{display:block;width:100%;max-width:760px;margin:0 auto;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.sub{font-size:20px;font-weight:600;margin-top:18px}.date{color:#e9e2cc;letter-spacing:.2em;margin-top:6px;font-size:14px}
+nav{position:sticky;top:0;z-index:3;display:flex;justify-content:center;gap:8px;padding:12px;margin:26px -16px 0;background:rgba(6,25,15,.92)}
+nav a{padding:9px 16px;border-radius:20px;border:1px solid rgba(221,187,98,.6);color:#F1D98A;text-decoration:none;font-size:14px}
+nav a.cur{background:linear-gradient(#F6DE9A,#D8AE55);color:#0B2418;font-weight:700}
+section{scroll-margin-top:66px;padding-top:34px}
+h2{text-align:center;font-size:24px;font-weight:700}h2 .script{display:block;font-size:30px;font-weight:400;margin-bottom:2px}
+.lead{text-align:center;color:#e9e2cc;font-size:14px;margin:8px 0 18px;line-height:1.6}
+.vid{display:block;width:100%;max-width:420px;aspect-ratio:9/16;margin:0 auto;border-radius:18px;background:#000;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.btns{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.btn{padding:11px 20px;border-radius:24px;border:1px solid rgba(221,187,98,.6);background:rgba(4,25,15,.8);color:#F1D98A;font:600 14px 'Noto Serif KR',serif;text-decoration:none;cursor:pointer}
+.btn.gold{background:linear-gradient(#F6DE9A,#D8AE55);color:#0B2418;border:0}
+.prog{max-width:520px;margin:0 auto 6px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prog div{border:1px solid rgba(221,187,98,.35);border-radius:14px;padding:12px 14px;background:rgba(4,25,15,.5)}
+.prog b{display:block;font-size:15px;margin-bottom:6px}.prog span{display:block;color:#e9e2cc;font-size:13px;line-height:1.75}
+.grid{display:grid;grid-template-columns:1fr;gap:18px;max-width:520px;margin:0 auto}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr);max-width:none}}
+.grid img{display:block;width:100%;height:auto;border-radius:12px;cursor:pointer;background:#fff}
+footer{text-align:center;padding:40px 0 20px;color:#e9e2cc;font-size:13px}
+footer .logo{display:inline-block;background:#fff;border-radius:30px;padding:10px 22px;margin-top:14px}
+#lb{position:fixed;inset:0;z-index:40;background:#000;display:none;flex-direction:column;align-items:center;color:#e9e2cc;touch-action:pan-y pinch-zoom}
+#lb.on{display:flex}#lb .top{width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px}
+#lb .pic{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}#lb img{max-width:100%;max-height:100%;object-fit:contain}
+#lb .bar{display:flex;gap:10px;padding:12px 0 22px}
+</style></head><body>
+<canvas id="snow"></canvas>
+<main>
+<div class="hero">
+  <div class="script">The Evening Programme</div>
+  <h1>송년회 현장 스케치</h1>
+  <img class="ban" src="img/banner.webp" alt="서울도슨트협회 2026 종강식 &amp; 연말 파티 「아카이브: 수작(秀作)들의 밤」 가로 배너">
+  <div class="sub">「아카이브: 수작(秀作)들의 밤」</div>
+  <div class="date">2026 · 12 · 17</div>
+</div>
+<nav id="nav"><a href="#shorts">현장 쇼츠</a><a href="#album">콜라주 앨범</a></nav>
+<section id="shorts">
+  <h2><span class="script">Shorts</span>수작들의 밤, 47초</h2>
+  <p class="lead">그날의 순서를 따라 다시 보는 현장 스케치입니다.<br>소리를 켜고 보세요.</p>
+  <video class="vid" src="shorts.mp4" poster="img/poster.jpg" controls playsinline preload="metadata"></video>
+  <div class="btns"><a class="btn" href="shorts.mp4" download="SDA_송년회_쇼츠.mp4">영상 저장</a></div>
+  <div style="height:26px"></div>
+  <div class="prog">
+    <div><b>1부 <span class="script" style="display:inline;font-size:18px">Part one</span></b><span>입장 및 선물 접수<br>개회 및 인사말<br>네트워킹<br>팀별 인사<br>명함 증정</span></div>
+    <div><b>2부 <span class="script" style="display:inline;font-size:18px">Part two</span></b><span>행운이벤트<br>베스트드레서상, 미술퀴즈상<br>선물 교환<br>단체 사진 및 폐회</span></div>
+  </div>
+</section>
+<section id="album">
+  <h2><span class="script">Album</span>콜라주 앨범</h2>
+  <p class="lead">사진을 누르면 크게 볼 수 있습니다.</p>
+  <div class="grid" id="grid"></div>
+</section>
+<footer>
+  <a class="btn gold" href="/">2027 연하카드 보기</a>
+  <div><span class="logo"><img src="img/logo.webp" alt="서울도슨트협회" height="34"></span></div>
+  <p style="margin-top:12px">비영리법인 서울도슨트협회</p>
+</footer>
+</main>
+<div id="lb"><div class="top"><span id="lbn"></span><button class="btn" id="lbx">닫기</button></div>
+<div class="pic"><img id="lbi" alt=""></div>
+<div class="bar"><button class="btn" id="lbp">이전</button><a class="btn" id="lbs" download>저장</a><button class="btn" id="lbq">다음</button></div></div>
+<script>
+const L=[["c_1217_01", 900, 1200], ["c_1217_02", 900, 1200], ["c_1217_03", 900, 1200], ["c_1217_04", 900, 1200], ["c_1217_05", 900, 1200], ["c_1217_06", 900, 1200], ["c_1217_07", 900, 1200], ["c_1217_08", 900, 1200], ["c_1217_09", 900, 1200], ["c_1217_10", 900, 1200], ["c_1217_11", 900, 1200], ["c_1217_12", 900, 1200], ["c_1217_13", 900, 1200]],$=i=>document.getElementById(i),url=n=>'img/'+n+'.webp';
+$('grid').innerHTML=L.map((a,i)=>'<img loading="lazy" data-i="'+i+'" src="'+url(a[0]+'_s')+'" width="'+a[1]+'" height="'+a[2]+'" alt="송년회 콜라주 '+(i+1)+'">').join('');
+let cur=0,x0=null,open=false;
+function show(i){cur=(i+L.length)%L.length;$('lbi').src=url(L[cur][0]);$('lbn').textContent=(cur+1)+' / '+L.length;$('lbs').href=url(L[cur][0]);$('lbs').download='SDA_송년회_'+(cur+1)+'.webp'}
+function openLb(i){show(i);$('lb').classList.add('on');open=true;try{history.pushState({lb:1},'')}catch(e){}}
+function closeLb(){if(open){open=false;$('lb').classList.remove('on')}}
+$('grid').onclick=e=>{const t=e.target.closest('img');if(t)openLb(+t.dataset.i)};
+$('lbx').onclick=()=>{try{history.back()}catch(e){closeLb()}};addEventListener('popstate',closeLb);
+$('lbp').onclick=()=>show(cur-1);$('lbq').onclick=()=>show(cur+1);
+$('lb').addEventListener('touchstart',e=>{x0=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+$('lb').addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>45)show(cur+(d<0?1:-1))});
+addEventListener('keydown',e=>{if(!open)return;if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);if(e.key==='Escape')history.back()});
+/* nav highlight */
+const secs=['shorts','album'].map($),links=[...$('nav').children];
+function spy(){let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<120)k=i});if(innerHeight+scrollY>=document.body.scrollHeight-4)k=secs.length-1;links.forEach((a,i)=>a.classList.toggle('cur',i===k))}
+addEventListener('scroll',spy,{passive:true});spy();
+/* light snow */
+(()=>{const c=$('snow'),g=c.getContext('2d');let w,h,F=[];
+function rs(){w=c.width=innerWidth;h=c.height=innerHeight;F=Array.from({length:Math.round(w*h/26000)},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+.8,v:Math.random()*.5+.3,p:Math.random()*6}))}
+rs();addEventListener('resize',rs);
+(function f(t){g.clearRect(0,0,w,h);g.fillStyle='rgba(255,255,255,.75)';for(const s of F){s.y+=s.v;if(s.y>h+4){s.y=-4;s.x=Math.random()*w}g.beginPath();g.arc(s.x+Math.sin(t/1400+s.p)*12,s.y,s.r,0,7);g.fill()}requestAnimationFrame(f)})(0)})();
+</script>
+</body></html>
