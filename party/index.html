@@ -42,13 +42,25 @@ footer .logo{display:inline-block;background:#fff;border-radius:30px;padding:10p
 #lb.on{display:flex}#lb .top{width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px}
 #lb .pic{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}#lb img{max-width:100%;max-height:100%;object-fit:contain}
 #lb .bar{display:flex;gap:10px;padding:12px 0 22px}
+#gift{position:absolute;right:10px;bottom:10px;width:30px;height:30px;border:0;padding:0;background:none;cursor:pointer;opacity:.82;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5));animation:tw 7s infinite}
+@keyframes tw{0%,88%,100%{transform:scale(1) rotate(0)}91%{transform:scale(1.25) rotate(-8deg)}94%{transform:scale(1.15) rotate(8deg)}}
+.banwrap{position:relative;max-width:760px;margin:0 auto}
+#fort{position:fixed;inset:0;z-index:50;background:rgba(3,15,9,.82);display:none;align-items:center;justify-content:center;padding:20px}
+#fort.on{display:flex}
+#fort .card{width:100%;max-width:360px;text-align:center;padding:30px 24px 24px;border-radius:22px;background:linear-gradient(160deg,#14402b,#0a2a1b);border:1.5px solid #D8AE55;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.6) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+#fort .k{font-size:13px;letter-spacing:.2em;color:#e9e2cc}#fort .t{font-family:'Pinyon Script',cursive;font-size:34px;margin:2px 0 14px}
+#fort .frame{border:1px solid rgba(221,187,98,.55);border-radius:12px;padding:18px 12px;margin-bottom:16px;background:rgba(0,0,0,.18)}
+#fort .w{font-size:24px;font-weight:700;color:#FAF4E4;line-height:1.35}#fort .a{font-size:14px;margin-top:6px;color:#F1D98A}
+#fort .f{font-size:16px;line-height:1.6;color:#FAF4E4;margin-bottom:18px;word-break:keep-all}
+#fort .row{display:flex;gap:8px;justify-content:center}#fort small{display:block;margin-top:12px;color:#b9c4bb;font-size:11px}
 </style></head><body>
 <canvas id="snow"></canvas>
 <main>
 <div class="hero">
   <div class="script">The Evening Programme</div>
   <h1>송년회 현장 스케치</h1>
-  <img class="ban" src="img/banner.webp" alt="서울도슨트협회 2026 종강식 &amp; 연말 파티 「아카이브: 수작(秀作)들의 밤」 가로 배너">
+  <div class="banwrap"><img class="ban" src="img/banner.webp" alt="서울도슨트협회 2026 종강식 &amp; 연말 파티 「아카이브: 수작(秀作)들의 밤」 가로 배너"><button id="gift" aria-label="숨은 선물"><svg viewBox="0 0 32 32" width="30" height="30"><rect x="4" y="13" width="24" height="16" rx="2" fill="#D8AE55"/><rect x="2.5" y="9" width="27" height="6" rx="1.5" fill="#F1D98A"/><rect x="14" y="9" width="4" height="20" fill="#B22234"/><path d="M16 9c-3-6-9-5-8-1 1 3 6 1 8 1zm0 0c3-6 9-5 8-1-1 3-6 1-8 1z" fill="#B22234"/></svg></button></div>
   <div class="sub">「아카이브: 수작(秀作)들의 밤」</div>
   <div class="date">2026 · 12 · 17</div>
 </div>
@@ -76,6 +88,13 @@ footer .logo{display:inline-block;background:#fff;border-radius:30px;padding:10p
   <p style="margin-top:12px">비영리법인 서울도슨트협회</p>
 </footer>
 </main>
+<div id="fort" role="dialog" aria-modal="true"><div class="card">
+  <div class="k">2027 새해 작품 운세</div><div class="t">Your Masterpiece</div>
+  <div class="frame"><div class="w" id="fw"></div><div class="a" id="fa"></div></div>
+  <div class="f" id="ff"></div>
+  <div class="row"><button class="btn gold" id="fagain">다시 뽑기</button><button class="btn" id="fclose">닫기</button></div>
+  <small>캡처해서 단톡방에 자랑해 보세요</small>
+</div></div>
 <div id="lb"><div class="top"><span id="lbn"></span><button class="btn" id="lbx">닫기</button></div>
 <div class="pic"><img id="lbi" alt=""></div>
 <div class="bar"><button class="btn" id="lbp">이전</button><a class="btn" id="lbs" download>저장</a><button class="btn" id="lbq">다음</button></div></div>
@@ -92,6 +111,12 @@ $('lbp').onclick=()=>show(cur-1);$('lbq').onclick=()=>show(cur+1);
 $('lb').addEventListener('touchstart',e=>{x0=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
 $('lb').addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>45)show(cur+(d<0?1:-1))});
 addEventListener('keydown',e=>{if(!open)return;if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);if(e.key==='Escape')history.back()});
+/* hidden gift: 2027 fortune */
+(()=>{const F=[["클로드 모네", "수련", "잔잔한 물결처럼 마음이 평온해지는 한 해"], ["빈센트 반 고흐", "별이 빛나는 밤", "꿈이 별처럼 반짝이며 빛을 내는 한 해"], ["빈센트 반 고흐", "해바라기", "늘 해를 향하듯 밝은 일만 가득한 한 해"], ["요하네스 페르메이르", "진주 귀걸이를 한 소녀", "뒤돌아보는 순간마다 반가운 인연을 만나는 한 해"], ["구스타프 클림트", "키스", "사랑하는 사람들과 금빛 시간을 나누는 한 해"], ["산드로 보티첼리", "비너스의 탄생", "새로운 시작이 눈부시게 피어나는 한 해"], ["레오나르도 다빈치", "모나리자", "은은한 미소가 끊이지 않는 한 해"], ["미켈란젤로", "아담의 창조", "손끝에서 멋진 일이 새로 만들어지는 한 해"], ["오귀스트 르누아르", "물랭 드 라 갈레트의 무도회", "좋은 사람들과 춤추듯 즐거운 한 해"], ["조르주 쇠라", "그랑드 자트 섬의 일요일 오후", "작은 점들이 모여 큰 그림이 완성되는 한 해"], ["앙리 마티스", "춤", "손에 손 잡고 신나게 어울리는 한 해"], ["에드바르 뭉크", "절규", "묵은 걱정을 시원하게 털어내는 한 해"], ["에드워드 호퍼", "밤을 새우는 사람들", "늦은 밤에도 따뜻한 불빛 같은 벗이 곁에 있는 한 해"], ["르네 마그리트", "사람의 아들", "뜻밖의 즐거운 반전이 찾아오는 한 해"], ["살바도르 달리", "기억의 지속", "시간이 느긋하게 흐르는 여유로운 한 해"], ["마르크 샤갈", "생일", "기쁨에 몸이 둥실 떠오르는 한 해"], ["렘브란트 판 레인", "야경", "어디서든 빛나는 주인공이 되는 한 해"], ["디에고 벨라스케스", "시녀들", "모두의 시선이 모이는 특별한 한 해"], ["에드가 드가", "무대 위의 무희", "오랜 연습이 무대 위에서 빛을 보는 한 해"], ["장 프랑수아 밀레", "만종", "하루하루 감사가 쌓이는 한 해"], ["라파엘로 산치오", "아테네 학당", "좋은 스승과 벗에게서 배움이 넘치는 한 해"], ["바실리 칸딘스키", "구성 VII", "생각이 색깔처럼 자유롭게 펼쳐지는 한 해"], ["피트 몬드리안", "브로드웨이 부기우기", "경쾌한 리듬으로 일이 척척 풀리는 한 해"], ["카스파르 다비트 프리드리히", "안개 바다 위의 방랑자", "높은 곳에서 새 풍경을 바라보는 한 해"], ["클로드 모네", "인상, 해돋이", "새로운 해가 떠오르듯 시작이 좋은 한 해"], ["김홍도", "씨름", "힘차게 한판 승부에서 이기는 한 해"], ["김홍도", "서당", "배우는 즐거움에 웃음꽃이 피는 한 해"], ["신윤복", "월하정인", "달빛 아래 마음 통하는 인연을 만나는 한 해"], ["신윤복", "미인도", "가장 나다운 아름다움이 빛나는 한 해"], ["정선", "인왕제색도", "비 갠 뒤 산처럼 맑고 든든한 한 해"], ["정선", "금강전도", "눈앞에 펼쳐진 절경처럼 가슴 벅찬 한 해"], ["김정희", "세한도", "어려울 때 곁을 지켜 주는 벗이 더욱 귀한 한 해"], ["안견", "몽유도원도", "꿈꾸던 곳에 한 걸음 다가가는 한 해"], ["이중섭", "황소", "거침없이 앞으로 나아가는 힘찬 한 해"], ["이중섭", "흰 소", "묵묵히 걸어온 길이 빛을 보는 한 해"], ["박수근", "빨래터", "소박한 일상에서 행복을 찾는 한 해"], ["박수근", "나무와 두 여인", "든든한 나무 아래 쉬어 가는 넉넉한 한 해"], ["김환기", "어디서 무엇이 되어 다시 만나랴", "그리운 얼굴을 다시 만나는 반가운 한 해"], ["김환기", "우주", "생각이 우주처럼 넓어지는 한 해"], ["장욱진", "까치", "반가운 소식이 연이어 날아드는 한 해"], ["신사임당", "초충도", "작은 것에서 큰 기쁨을 발견하는 한 해"], ["김득신", "파적도", "고요한 오후에 웃음 터지는 일이 생기는 한 해"], ["윤두서", "자화상", "나 자신을 더 깊이 알아가는 한 해"], ["변상벽", "묘작도", "고양이처럼 여유롭고 참새처럼 즐거운 한 해"], ["장승업", "호취도", "매처럼 날카로운 안목이 빛나는 한 해"], ["오지호", "남향집", "햇살 가득한 집에 웃음이 머무는 한 해"], ["이인성", "가을 어느 날", "풍성한 결실을 거두는 한 해"], ["나혜석", "자화상", "당당하게 나만의 길을 걷는 한 해"], ["유영국", "산", "산처럼 우뚝 서는 든든한 한 해"], ["백남준", "다다익선", "좋은 일이 많을수록 더 좋은 한 해"]];let last=-1;
+function draw(){let i;do{i=Math.floor(Math.random()*F.length)}while(i===last&&F.length>1);last=i;const[a,w,f]=F[i];
+  $('fw').textContent='「'+w+'」';$('fa').textContent=a;$('ff').textContent='올해는 '+f+'입니다.';const c=$('fort').querySelector('.card');c.style.animation='none';c.offsetHeight;c.style.animation=''}
+$('gift').onclick=()=>{draw();$('fort').classList.add('on')};$('fagain').onclick=draw;
+$('fclose').onclick=()=>$('fort').classList.remove('on');$('fort').onclick=e=>{if(e.target.id==='fort')$('fort').classList.remove('on')}})();
 /* nav highlight */
 const secs=['shorts','album'].map($),links=[...$('nav').children];
 function spy(){let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<120)k=i});if(innerHeight+scrollY>=document.body.scrollHeight-4)k=secs.length-1;links.forEach((a,i)=>a.classList.toggle('cur',i===k))}
